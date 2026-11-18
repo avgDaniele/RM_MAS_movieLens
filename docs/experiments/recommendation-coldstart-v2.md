@@ -11,7 +11,7 @@ usato per lo sviluppo non sono presenti i dataset o il protocollo sorgente.
 
 ## Configurazione e responsabilità
 
-- `configs/recommendation_coldstart_v2.json`: versione, sorgenti, seed, griglie,
+- `configs/recommendation_coldstart_v3.json`: versione, sorgenti, seed, griglie,
   modalità pilota, encoder, collection e budget LLM.
 - `src/movie_rag/recommendation_benchmark.py`: importazione e controlli del
   protocollo, manifest, cache, metriche A/B, macro per utente e bootstrap.
@@ -117,8 +117,11 @@ Il profilo FAST generale dell'applicazione conserva i suoi limiti originari.
 - `gte_direct`, `gte_prior`, `llm_gte_direct`, `llm_gte_prior`: penalità mista
   `{0,0.2,0.5,0.8}`, penalità solo-negativi `{0,0.35,0.7}`. Le varianti con prior
   esplorano peso semantico `{0,0.25,0.5,0.75,1}` nel ramo con positivi.
+  con `gte_direct`: solo componente semantica; `gte_prior`: miscela semantica + Bayesian prior;
 - `llm_pipeline_linear_retrieval`: ranking restituito da MCP. La risposta Answer
   è salvata nella traccia e non viene trasformata implicitamente nel ranking.
+
+NOTA: l'MCP di llm_pipeline_linear_retrieval non corrisponde ne a gte_direct ne a gte_prior
 
 Con positivi, lo score ibrido è `(1-w)*z(bayesian_mean) + w*z(semantic)`.
 Il caso `w=1` mantiene il ranking della baseline semantica pura. Con soli negativi
@@ -195,3 +198,59 @@ livello; la curva non isola l'effetto della personalizzazione. Le repliche dello
 stesso utente sono correlate e vengono mediate prima del bootstrap. Il test già
 ispezionato resta esplorativo anche cambiando codice o seed: una verifica
 confermativa richiede dati non usati per scegliere il metodo.
+
+
+## info modelli
+#### most_popular
+Nel codice usa direttamente il numero di rating ricevuti da ogni film nel training:
+Quindi classifica più in alto i film più votati, indipendentemente dal voto medio.
+``` python
+counts = train.groupby('movieId').size()
+scores = counts
+```
+most_popular: “quali film hanno più interazioni?”
+
+#### bayesian_mean
+Calcola invece una media pesata tra:
+
+rating medi del film;
+media globale del dataset;
+un prior di 15 rating.
+
+bayesian_mean: “quali film hanno il rating stimato più affidabile e alto?”
+
+#### gte_direct
+
+Calcola il profilo semantico dai film valutati:
+``` python
+positive, negative = gte_affinities(...)
+```
+Poi assegna agli elementi:
+``` python
+score = positive_similarity - mixed_alpha * negative_similarity
+```
+
+Se non esiste un profilo positivo, usa il fallback basato sulla popolarità bayesiana.
+Con semantic_weight=1.0, il punteggio semantico viene restituito direttamente:
+
+``` python
+score = positive_similarity - mixed_alpha * negative_similarity
+```
+
+#### gte_prior
+Combina il punteggio semantico con il prior bayesiano:
+``` python
+bayesian = aggregate_scores(train, movie_ids, prior)
+```
+
+Dove:
+``` python
+bayesian = aggregate_scores(train, movie_ids, prior)
+```
+
+Bayesian prior usa solo i rating del training e considera:
+
+media globale dei rating;
+somma dei rating per film;
+numero di rating per film;
+prior configurato, attualmente 15.0.
