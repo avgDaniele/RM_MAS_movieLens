@@ -138,7 +138,9 @@ class _BaseProvider:
         self.profile = profile
 
     def _temperature(self, override: float | None) -> float | None:
-        return override
+        if not self.profile.supports_temperature:
+            return None
+        return self.profile.temperature if override is None else override
 
     def _max_tokens(self, override: int | None) -> int:
         return self.profile.max_output_tokens if override is None else override

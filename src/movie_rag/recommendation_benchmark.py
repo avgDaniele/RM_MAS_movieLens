@@ -68,7 +68,7 @@ class BenchmarkConfig:
     values: dict
 
     @classmethod
-    def load(cls, root, path='configs/recommendation_coldstart_v2.json'):
+    def load(cls, root, path='configs/recommendation_coldstart_v3.json'):
         root = Path(root).resolve()
         values = json.loads((root/path).read_text())
         required = {'protocol_id', 'source_protocol', 'seed', 'levels', 'profile_size',

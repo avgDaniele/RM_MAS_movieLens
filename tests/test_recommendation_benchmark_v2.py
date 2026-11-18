@@ -27,7 +27,7 @@ REPO = Path(__file__).resolve().parents[1]
 
 
 def fixture(root):
-    c = json.loads((REPO/'configs/recommendation_coldstart_v2.json').read_text())
+    c = json.loads((REPO/'configs/recommendation_coldstart_v3.json').read_text())
     c['bootstrap_samples'] = 30
     config = BenchmarkConfig(Path(root), c)
     ids = np.arange(1, 51)

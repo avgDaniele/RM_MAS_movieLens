@@ -34,6 +34,7 @@ class LLMProviderProfile(FrozenConfigModel):
     model: str
     api_key_env: str
     base_url_env: str | None = None
+    supports_temperature: bool = True
     temperature: float | None = Field(default=0.0, ge=0.0, le=2.0)
     max_output_tokens: int = Field(default=2048, ge=1, le=65536)
     timeout_seconds: float = Field(default=60.0, gt=0, le=600)
