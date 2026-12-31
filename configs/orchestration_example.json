@@ -1,0 +1,15 @@
+[
+  {
+    "intent_id": "DEMO01",
+    "category": "articolata",
+    "full": "Cerco film italiani e film francesi che parlino di memoria o identità, usciti dopo il 2000. Solo questi due paesi.",
+    "partial": "Cerco film italiani che parlino di memoria o identità.",
+    "partial_ids": ["R2", "R3"],
+    "requirements": [
+      {"id":"R1","description":"Francia","scope":"LIST","alternatives":[{"countries":["FR"]}]},
+      {"id":"R2","description":"Italia","scope":"LIST","alternatives":[{"countries":["IT"]}]},
+      {"id":"R3","description":"Memoria o identità"},
+      {"id":"R4","description":"Dopo il 2000","alternatives":[{"min_year":2001}]}
+    ]
+  }
+]

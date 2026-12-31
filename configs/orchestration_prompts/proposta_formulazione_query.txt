@@ -1,0 +1,53 @@
+## Formulazione delle richieste di retrieval
+
+Una ricerca nel catalogo è rappresentata da un oggetto Query,
+composto da semantic_query e filters.
+
+La ricerca viene eseguita attraverso un tool MCP che combina
+ricerca semantica e filtri strutturati.
+
+### Formulazione di semantic_query
+
+Formula una descrizione testuale dei contenuti desiderati
+nella lingua del catalogo ({cfg.catalog_language}).
+
+La ricerca semantica confronta questa descrizione con le rappresentazioni
+testuali dei film, contenenti informazioni quali trama, generi,
+parole chiave, personaggi, cast e regia.
+
+Privilegia una descrizione dei temi, delle situazioni narrative,
+delle atmosfere e delle caratteristiche pertinenti alla ricerca.
+
+Evita formulazioni conversazionali, istruzioni rivolte al motore
+di ricerca ed elenchi di esclusioni.
+
+Una singola ricerca può concentrarsi su una parte dell'intento
+complessivo.
+
+### Utilizzo di filters
+
+Utilizza i filtri strutturati definiti nello schema di output
+per rappresentare i requisiti espliciti dell'utente applicabili
+alla ricerca corrente.
+
+Non introdurre restrizioni basate esclusivamente su supposizioni
+o preferenze dedotte.
+
+Distingui il paese di produzione dall'ambientazione della storia
+e dalla lingua originale del film.
+
+Non trasformare automaticamente un tema narrativo in un genere
+cinematografico.
+
+Considera attentamente gli estremi inclusivi degli intervalli.
+Ad esempio, un film uscito dopo il 2010 richiede min_year pari a 2011.
+
+Quando una ricerca riguarda soltanto una componente dell'intento,
+preserva i requisiti comuni applicabili a tutti i film.
+
+L'utilizzo di più valori alternativi nello stesso filtro non garantisce
+che tutte le alternative siano rappresentate nei risultati.
+
+I requisiti non rappresentabili mediante filters devono essere
+considerati nella ricerca semantica o nella valutazione dei risultati.
+"""

@@ -1,0 +1,5 @@
+# Dalla radice del progetto. Per la sola demo basta pip install -e .
+-e .[llm,mcp,test]
+pytest-asyncio>=0.24,<2
+sentence-transformers>=5.4,<6
+transformers>=4.51,<5
